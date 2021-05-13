@@ -1,1 +1,44 @@
-VPP throughput using netmap interfaces
+This page reflects the current throughput results achieved with VPP while using netmap interfaces.
+
+# Testing Hardware
+* Mainboard: [SuperMicro X10SDV-8C-TLN4F+](https://www.supermicro.com/en/products/motherboard/X10SDV-8C-TLN4F+) 
+* CPU: [Intel® Xeon® processor D-1537](https://ark.intel.com/content/www/us/en/ark/products/91196/intel-xeon-processor-d-1537-12m-cache-1-70-ghz.html)
+* NICs: 2 x Intel X552 10 GbE SFP+
+* RAM: 16 GB
+
+# Test Setup
+For this test [TREX](https://trex-tgn.cisco.com/) from Cisco was used. It is also used in VPP with the CSIT framework.
++--------+              +-----------+
+|        |---------ix0--|  FreeBSD  |
+| TREX   |              |   with    |
+|        |---------ix1--|   VPP     |
++--------+              +-----------+
+The test transmitted packets from TREX to the ix0 interface and the traffic was received back via the ix1 interface after passing through VPP and being routed.
+
+# Theoretical Maximums
++--------------------+--------------------+
+| Frame Size (bytes) | Packet Rate (pps)  |
++--------------------+--------------------+
+|   64 bytes         | 14,880,952         |
+|  128 bytes         | 8,445,946          |
+|  256 bytes         | 4,528,986          |
+|  512 bytes         | 2,349,624          |
+| 1024 bytes         | 1,197,318          |
+| 1280 bytes         |   961,538          |
+| 1440 bytes         |   856,164          |
+| 1518 bytes         |   812,744          |
++--------------------+--------------------+
+
+# Results
++-------------+------------------+
+| Packet Size | Throughput (pps) |
++-------------+------------------+
+|   64 bytes  |   1.008 Mpps     |
+|  128 bytes  |   920.311 kpps   |
+|  256 bytes  |   797.789 kpps   |
+|  512 bytes  |   706.338 kpps   |
+| 1024 bytes  |   621.963 kpps   |
+| 1280 bytes  |   569.140 kpps   |
+| 1440 bytes  |   547.139 kpps   |
+| 1518 bytes  |   524.864 kpps   |
++-------------+------------------+
