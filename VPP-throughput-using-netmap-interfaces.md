@@ -8,14 +8,17 @@ This page reflects the current throughput results achieved with VPP while using 
 
 # Test Setup
 For this test [TREX](https://trex-tgn.cisco.com/) from Cisco was used. It is also used in VPP with the CSIT framework.
+```
 +--------+              +-----------+
 |        |---------ix0--|  FreeBSD  |
 | TREX   |              |   with    |
 |        |---------ix1--|   VPP     |
 +--------+              +-----------+
+```
 The test transmitted packets from TREX to the ix0 interface and the traffic was received back via the ix1 interface after passing through VPP and being routed.
 
 # Theoretical Maximums
+```
 +--------------------+--------------------+
 | Frame Size (bytes) | Packet Rate (pps)  |
 +--------------------+--------------------+
@@ -28,8 +31,10 @@ The test transmitted packets from TREX to the ix0 interface and the traffic was 
 | 1440 bytes         |   856,164          |
 | 1518 bytes         |   812,744          |
 +--------------------+--------------------+
+```
 
 # Results
+```
 +-------------+------------------+
 | Packet Size | Throughput (pps) |
 +-------------+------------------+
@@ -42,3 +47,4 @@ The test transmitted packets from TREX to the ix0 interface and the traffic was 
 | 1440 bytes  |   547.139 kpps   |
 | 1518 bytes  |   524.864 kpps   |
 +-------------+------------------+
+```
