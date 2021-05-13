@@ -34,6 +34,7 @@ The test transmitted packets from TREX to the ix0 interface and the traffic was 
 ```
 
 # Results
+The results was measured running the trex test (stl/udp_for_benchmarks.py) and sending traffic in a single direction through the FreeBSD box with VPP.
 ```
 +-------------+------------------+
 | Packet Size | Throughput (pps) |
