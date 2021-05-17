@@ -35,6 +35,7 @@ The theoretical maximums are calculated for a 10Gbps link.
 ```
 
 # Results
+## Using VPP for routing traffic
 The results was measured running the trex test (stl/udp_for_benchmarks.py) and sending traffic in a single direction through the FreeBSD box with VPP.
 ```
 +-------------+------------------+
@@ -48,5 +49,39 @@ The results was measured running the trex test (stl/udp_for_benchmarks.py) and s
 | 1280 bytes  |   569.140 kpps   |
 | 1440 bytes  |   547.139 kpps   |
 | 1518 bytes  |   524.864 kpps   |
++-------------+------------------+
+```
+## Using netmap-fwd for routing Traffic
+The results was measured running the trex test (stl/udp_for_benchmarks.py) and sending traffic in a single direction through the FreeBSD box while running netmap-fwd.
+```
++-------------+------------------+
+| Packet Size | Throughput (pps) |
++-------------+------------------+
+|   64 bytes  |     2.989 Mpps   |
+|  128 bytes  |                  |
+|  256 bytes  |                  |
+|  512 bytes  |     2.357 Mpps   |
+| 1024 bytes  |                  |
+| 1280 bytes  |                  |
+| 1440 bytes  |                  |
+| 1518 bytes  |   815.291 kpps   |
++-------------+------------------+
+```
+
+## Using tools/netmap/bridge to forward traffic
+The results was measured running the trex test (stl/udp_for_benchmarks.py) and sending traffic in a single direction through the FreeBSD box while running bridge.
+In this case the setup is similar to the loopback test on TREX but all traffic is forwarded by the FreeBSD box in bridge mode.
+```
++-------------+------------------+
+| Packet Size | Throughput (pps) |
++-------------+------------------+
+|   64 bytes  |    7.197 Mpps    |
+|  128 bytes  |    7.638 Mpps    |
+|  256 bytes  |                  |
+|  512 bytes  |    2.358 Mpps    |
+| 1024 bytes  |                  |
+| 1280 bytes  |  964.915 kpps    |
+| 1440 bytes  |                  |
+| 1518 bytes  |  815.239 kpps    |
 +-------------+------------------+
 ```
