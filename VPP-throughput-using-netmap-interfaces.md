@@ -2,7 +2,7 @@ This page reflects the current throughput results achieved with VPP while using 
 
 # Testing Hardware
 * Mainboard: [SuperMicro X10SDV-8C-TLN4F+](https://www.supermicro.com/en/products/motherboard/X10SDV-8C-TLN4F+) 
-* CPU: [Intel® Xeon® processor D-1537](https://ark.intel.com/content/www/us/en/ark/products/91196/intel-xeon-processor-d-1537-12m-cache-1-70-ghz.html)
+* CPU: [Intel® Xeon® processor D-1537](https://ark.intel.com/content/www/us/en/ark/products/91196/intel-xeon-processor-d-1537-12m-cache-1-70-ghz.html) 1.70 GHz
 * NICs: 2 x Intel X552 10 GbE SFP+
 * RAM: 16 GB
 
