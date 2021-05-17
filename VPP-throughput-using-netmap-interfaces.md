@@ -18,6 +18,7 @@ For this test [TREX](https://trex-tgn.cisco.com/) from Cisco was used. It is als
 The test transmitted packets from TREX to the ix0 interface and the traffic was received back via the ix1 interface after passing through VPP and being routed.
 
 # Theoretical Maximums
+The theoretical maximums are calculated for a 10Gbps link.
 ```
 +--------------------+--------------------+
 | Frame Size (bytes) | Packet Rate (pps)  |
